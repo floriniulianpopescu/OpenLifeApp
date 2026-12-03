@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_guard_service_label">Ecranul de pauză OpenLife</string>
+    <string name="phone_guard_service_description">Arată o scurtă pauză înainte de aplicațiile alese în OpenLife. Verifică doar ce aplicație e în față (numele ei); nu citește și nu salvează ce e pe ecran.</string>
+</resources>

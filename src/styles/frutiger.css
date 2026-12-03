@@ -1,0 +1,356 @@
+/*
+ * "Frutiger" theme — Windows 7 Media Center / Frutiger Aero skeuomorphism:
+ * deep-blue luminous backdrop, frosted glass panels with a top highlight, glossy aqua buttons,
+ * light-blue tinted-glass selection. Active when <html> has `.frutiger` (always together with `.dark`).
+ *
+ * Kept outside Tailwind's layers on purpose: unlayered rules win over utility classes, so the
+ * theme can restyle components without touching them. Hooks are the components' data-slot attrs.
+ */
+@import "@fontsource-variable/open-sans";
+
+/* `html.frutiger.dark` outranks the `.dark` block in index.css (which is declared later). */
+html.frutiger.dark,
+.frutiger {
+  --background: #0a2b5e;
+  --foreground: #f1f7ff;
+  --card: rgb(255 255 255 / 0.08);
+  --card-foreground: #f1f7ff;
+  --popover: #0f3a78;
+  --popover-foreground: #f1f7ff;
+  --primary: #3cc1f5;
+  --primary-foreground: #03203f;
+  --secondary: rgb(255 255 255 / 0.14);
+  --secondary-foreground: #f1f7ff;
+  --muted: rgb(255 255 255 / 0.1);
+  --muted-foreground: #a9c6e8;
+  --accent: rgb(255 255 255 / 0.16);
+  --accent-foreground: #ffffff;
+  --destructive: #ff7070;
+  --border: rgb(255 255 255 / 0.2);
+  --input: rgb(255 255 255 / 0.24);
+  --ring: #7fd8ff;
+  --font-sans: "Open Sans Variable", "Segoe UI", sans-serif;
+  --font-heading: "Open Sans Variable", "Segoe UI", sans-serif;
+
+  /* Shared recipes */
+  /*
+   * "Water" glass: very light fill, smooth gradients (no hard edges), and light pooling at the
+   * bottom like light refracted through water.
+   */
+  --fru-caustic: radial-gradient(90% 60% at 50% 118%, rgb(160 225 255 / 0.2), transparent 70%);
+  --fru-glass: var(--fru-caustic),
+    linear-gradient(180deg, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0.05) 50%, rgb(255 255 255 / 0.04) 100%);
+  --fru-glass-edge: inset 1px 1px 0 rgb(255 255 255 / 0.3), inset -1px -1px 0 rgb(0 0 0 / 0.15),
+    inset 0 -14px 22px -14px rgb(150 220 255 / 0.2);
+  /*
+   * Gloss lit from the top-left: a soft hotspot near the top-left corner, an angled sheen edge
+   * (165°) instead of a flat horizontal split, and a faint reflected glow bottom-right.
+   */
+  --fru-sheen:
+    radial-gradient(130% 95% at 12% -15%, rgb(255 255 255 / 0.38) 0%, rgb(255 255 255 / 0.1) 35%, transparent 62%),
+    linear-gradient(165deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.04) 50%, transparent 72%),
+    radial-gradient(85% 70% at 60% 125%, rgb(190 240 255 / 0.3), transparent 70%);
+  /* Coloured surfaces are tinted glass: translucent, so the backdrop shows through. */
+  --fru-aqua: var(--fru-sheen),
+    linear-gradient(180deg, rgb(110 205 255 / 0.36) 0%, rgb(45 155 230 / 0.26) 55%, rgb(25 120 210 / 0.34) 100%);
+  /* Selection: the light blue of the selected Frutiger button, a step lighter. */
+  --fru-select: var(--fru-sheen),
+    linear-gradient(180deg, rgb(170 228 255 / 0.32) 0%, rgb(100 195 245 / 0.2) 50%, rgb(70 175 240 / 0.28) 100%);
+  --fru-select-glow: 0 0 5px rgb(120 210 255 / 0.28);
+  --fru-tint-edge: inset 1px 1px 0 rgb(255 255 255 / 0.4), inset -1px -1px 0 rgb(0 40 90 / 0.15),
+    inset 0 -10px 16px -10px rgb(180 235 255 / 0.4);
+  --fru-tint-text: 0 1px 1px rgb(0 25 60 / 0.5);
+  --fru-red: var(--fru-sheen),
+    linear-gradient(180deg, rgb(255 130 110 / 0.38) 0%, rgb(230 70 55 / 0.28) 55%, rgb(200 50 40 / 0.36) 100%);
+}
+
+/* Luminous Media Center backdrop: blue depth, light from above, a hint of aurora green. */
+.frutiger body {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -12%, rgb(140 210 255 / 0.45), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 15% 105%, rgb(70 230 170 / 0.22), transparent 70%),
+    radial-gradient(ellipse 60% 35% at 95% 60%, rgb(60 140 255 / 0.25), transparent 70%),
+    linear-gradient(180deg, #0d3f86 0%, #0a2b5e 45%, #061b3e 100%);
+  background-attachment: fixed;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- header & bottom navigation ---------- */
+.frutiger [data-slot="page-header"] {
+  background: linear-gradient(180deg, rgb(9 40 90 / 0.85), rgb(9 40 90 / 0.35));
+  backdrop-filter: blur(14px);
+}
+.frutiger [data-slot="page-header"] > span {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 6px rgb(140 215 255 / 0.35), 0 1px 0 rgb(0 0 0 / 0.4);
+}
+
+.frutiger [data-slot="bottom-nav"] {
+  background: linear-gradient(180deg, rgb(30 80 150 / 0.75) 0%, rgb(8 32 72 / 0.92) 55%, rgb(5 22 52 / 0.96) 100%);
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 -6px 20px rgb(0 10 40 / 0.5);
+  backdrop-filter: blur(14px);
+}
+.frutiger [data-slot="bottom-nav"] button {
+  color: #b9d3f2;
+}
+.frutiger [data-slot="bottom-nav"] button[aria-current="page"] {
+  color: #ffffff;
+  text-shadow: 0 0 4px rgb(130 215 255 / 0.35);
+}
+.frutiger [data-slot="bottom-nav-pill"][data-active] {
+  background: var(--fru-select);
+  color: #ffffff;
+  box-shadow: var(--fru-select-glow), var(--fru-tint-edge);
+  backdrop-filter: blur(10px) saturate(1.3);
+}
+
+/* ---------- glass panels ---------- */
+.frutiger [data-slot="card"] {
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgb(255 255 255 / 0.12), transparent 60%),
+    var(--fru-glass);
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 1.1rem;
+  box-shadow: var(--fru-glass-edge), 3px 6px 16px rgb(0 15 50 / 0.28);
+  backdrop-filter: blur(16px) saturate(1.35);
+}
+.frutiger [data-slot="card-title"] {
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.35);
+}
+
+.frutiger [data-slot="dialog-content"],
+.frutiger [data-slot="select-content"],
+.frutiger [data-slot="dropdown-menu-content"] {
+  background: linear-gradient(180deg, #2160ad 0%, #113f80 30%, #0b2c60 100%);
+  border: 1px solid rgb(255 255 255 / 0.3);
+  box-shadow: var(--fru-glass-edge), 0 18px 40px rgb(0 10 40 / 0.6);
+}
+.frutiger [data-slot="dialog-footer"] {
+  background: rgb(0 15 45 / 0.35);
+  border-color: rgb(255 255 255 / 0.15);
+}
+.frutiger [data-slot="dialog-overlay"] {
+  background: rgb(2 12 32 / 0.55);
+  backdrop-filter: blur(3px);
+}
+
+/* ---------- glossy buttons ---------- */
+.frutiger [data-slot="button"] {
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 0.85rem;
+  transition: filter 0.15s, box-shadow 0.15s;
+}
+.frutiger [data-slot="button"][data-variant="default"] {
+  background: var(--fru-aqua);
+  color: #ffffff;
+  border-color: rgb(200 235 255 / 0.35);
+  text-shadow: var(--fru-tint-text);
+  backdrop-filter: blur(10px) saturate(1.3);
+  box-shadow: var(--fru-tint-edge), 2px 3px 7px rgb(0 20 60 / 0.35);
+}
+.frutiger [data-slot="button"][data-variant="outline"],
+.frutiger [data-slot="button"][data-variant="secondary"] {
+  background:
+    radial-gradient(120% 90% at 10% -20%, rgb(255 255 255 / 0.28), transparent 62%),
+    linear-gradient(165deg, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0.03) 50%, transparent 72%),
+    var(--fru-caustic),
+    linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+  color: #ffffff;
+  backdrop-filter: blur(10px) saturate(1.3);
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.32), inset -1px -1px 0 rgb(0 0 0 / 0.12),
+    inset 0 -10px 16px -10px rgb(180 235 255 / 0.3), 2px 3px 7px rgb(0 15 50 / 0.3);
+}
+.frutiger [data-slot="button"][data-variant="ghost"] {
+  border-color: transparent;
+  background: transparent;
+}
+.frutiger [data-slot="button"][data-variant="ghost"]:hover,
+.frutiger [data-slot="button"][data-variant="ghost"]:active {
+  background: rgb(255 255 255 / 0.14);
+  border-color: rgb(255 255 255 / 0.25);
+}
+.frutiger [data-slot="button"][data-variant="destructive"] {
+  background: var(--fru-red);
+  color: #fff;
+  border-color: rgb(255 210 200 / 0.32);
+  backdrop-filter: blur(10px) saturate(1.3);
+  text-shadow: 0 -1px 0 rgb(120 0 0 / 0.4);
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.7), inset -1px -1px 0 rgb(80 0 0 / 0.3), 2px 4px 9px rgb(60 0 0 / 0.45);
+}
+.frutiger [data-slot="button"]:active {
+  filter: brightness(0.92);
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.3);
+}
+.frutiger [data-slot="button"]:disabled {
+  filter: grayscale(0.6);
+}
+
+/* ---------- tabs (Health / Storage / Settings / Tasks switchers) ---------- */
+.frutiger [data-slot="tabs-list"] {
+  background: linear-gradient(180deg, rgb(0 10 35 / 0.45), rgb(255 255 255 / 0.06));
+  border: 1px solid rgb(255 255 255 / 0.2);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.35), 0 1px 0 rgb(255 255 255 / 0.15);
+  border-radius: 0.9rem;
+}
+.frutiger [data-slot="tabs-trigger"] {
+  color: #c7ddf6;
+  border-radius: 0.7rem;
+}
+.frutiger [data-slot="tabs-trigger"][data-active] {
+  background: var(--fru-select);
+  color: #ffffff;
+  border-color: rgb(255 255 255 / 0.7);
+  text-shadow: var(--fru-tint-text);
+  box-shadow: var(--fru-select-glow), var(--fru-tint-edge);
+  backdrop-filter: blur(10px) saturate(1.3);
+}
+
+/* ---------- fields ---------- */
+.frutiger [data-slot="input"],
+.frutiger [data-slot="textarea"],
+.frutiger [data-slot="select-trigger"] {
+  background: linear-gradient(180deg, rgb(0 12 38 / 0.55), rgb(0 25 65 / 0.35));
+  border: 1px solid rgb(255 255 255 / 0.28);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.4), 0 1px 0 rgb(255 255 255 / 0.12);
+  color: #ffffff;
+}
+.frutiger [data-slot="input"]:focus-visible,
+.frutiger [data-slot="textarea"]:focus-visible,
+.frutiger [data-slot="select-trigger"]:focus-visible {
+  border-color: #7fd8ff;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.4), 0 0 4px rgb(100 200 255 / 0.35);
+}
+.frutiger input[type="date"],
+.frutiger input[type="time"],
+.frutiger input[type="datetime-local"] {
+  color-scheme: dark;
+}
+
+.frutiger [data-slot="toggle-group-item"] {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04));
+  border-color: rgb(255 255 255 / 0.25);
+}
+.frutiger [data-slot="toggle-group-item"][data-pressed] {
+  background: var(--fru-aqua);
+  color: #ffffff;
+  text-shadow: var(--fru-tint-text);
+  box-shadow: var(--fru-tint-edge);
+  backdrop-filter: blur(10px) saturate(1.3);
+}
+
+.frutiger [data-slot="checkbox"] {
+  background: linear-gradient(180deg, rgb(0 12 38 / 0.6), rgb(255 255 255 / 0.08));
+  border-color: rgb(255 255 255 / 0.45);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.5);
+}
+.frutiger [data-slot="checkbox"][data-checked] {
+  background: var(--fru-select);
+  color: #ffffff;
+  border-color: rgb(255 255 255 / 0.75);
+  box-shadow: var(--fru-select-glow), var(--fru-tint-edge);
+  backdrop-filter: blur(10px) saturate(1.3);
+}
+
+.frutiger [data-slot="switch"][data-checked] {
+  background: var(--fru-select);
+  box-shadow: var(--fru-select-glow), var(--fru-tint-edge);
+  backdrop-filter: blur(10px) saturate(1.3);
+}
+
+/* ---------- progress & badges ---------- */
+.frutiger [data-slot="progress-track"] {
+  height: 0.5rem;
+  background: rgb(0 10 35 / 0.55);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.6), 0 1px 0 rgb(255 255 255 / 0.12);
+}
+.frutiger [data-slot="progress-indicator"] {
+  background: var(--fru-select);
+  box-shadow: 0 0 3px rgb(120 210 255 / 0.25);
+}
+
+.frutiger [data-slot="badge"] {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+.frutiger [data-slot="badge"][data-variant="outline"] {
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+/* Reorderable rows (Tasks › Recurring, Settings › Home screen): clear glass, lit while dragged. */
+.frutiger [data-slot="sortable-row"] {
+  background: transparent;
+}
+.frutiger [data-slot="sortable-row"][data-dragging] {
+  background: var(--fru-sheen), linear-gradient(180deg, #2a6cbc, #164a8d);
+  border-radius: 0.75rem;
+  box-shadow: var(--fru-select-glow), 3px 6px 14px rgb(0 10 40 / 0.45);
+}
+.frutiger [data-slot="badge"][data-variant="secondary"] {
+  background: rgb(255 255 255 / 0.16);
+  color: #eaf5ff;
+}
+
+/* ---------- water ripples behind the glass ---------- */
+/*
+ * Two fixed layers under the app (z-index -1, above the body's gradient):
+ *   ::before  drifting light patches (sway + slow rotation, ~40 s)
+ *   ::after   faint concentric rings that expand and fade (12 s)
+ * Only transform/opacity animate, so the compositor handles it; glass panels blur it softly.
+ */
+.frutiger body::before,
+.frutiger body::after {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+}
+.frutiger body::before {
+  background:
+    radial-gradient(28% 18% at 30% 35%, rgb(150 215 255 / 0.16), transparent 70%),
+    radial-gradient(22% 16% at 70% 55%, rgb(120 235 220 / 0.1), transparent 70%),
+    radial-gradient(26% 20% at 45% 80%, rgb(130 190 255 / 0.12), transparent 70%);
+  animation: fru-drift 40s ease-in-out infinite alternate;
+}
+.frutiger body::after {
+  background:
+    repeating-radial-gradient(circle at 35% 62%, rgb(190 235 255 / 0.05) 0 2px, transparent 3px 46px),
+    repeating-radial-gradient(circle at 72% 30%, rgb(190 235 255 / 0.035) 0 2px, transparent 3px 58px);
+  mask-image: radial-gradient(55% 45% at 50% 50%, black 30%, transparent 80%);
+  animation: fru-ripple 12s ease-out infinite;
+}
+
+@keyframes fru-drift {
+  0% {
+    transform: translate3d(-3%, -2%, 0) rotate(-4deg) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) rotate(3deg) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-1%, 4%, 0) rotate(-2deg) scale(1.02);
+  }
+}
+
+@keyframes fru-ripple {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frutiger body::before,
+  .frutiger body::after {
+    animation: none;
+  }
+}

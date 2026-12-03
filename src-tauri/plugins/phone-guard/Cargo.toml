@@ -1,0 +1,18 @@
+[package]
+name = "tauri-plugin-phone-guard"
+version = "0.1.0"
+authors = [ "OpenLife" ]
+description = "OpenLife phone-addiction tools for Android: usage stats and a pause screen"
+edition = "2024"
+rust-version = "1.92"
+exclude = ["/examples", "/dist-js", "/guest-js", "/node_modules"]
+links = "tauri-plugin-phone-guard"
+
+[dependencies]
+tauri = { version = "2.13.0" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[build-dependencies]
+tauri-plugin = { version = "2.8.0", features = ["build"] }

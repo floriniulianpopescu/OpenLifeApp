@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_guard_service_label">OpenLife pause screen</string>
+    <string name="phone_guard_service_description">Shows a short pause before apps you chose in OpenLife. It only checks which app is in front (its name); it never reads or stores what is on the screen.</string>
+</resources>

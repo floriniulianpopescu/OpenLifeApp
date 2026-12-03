@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Window-state changes (sent by the app being opened) + windows changes (sent by the system, so also
+  for apps like Instagram that don't send the former). Window access is used only to read the active
+  app's package name; screen content is never read.
+  isAccessibilityTool: since Android 14, apps can mark windows "accessibility-data-sensitive" (Meta apps
+  do), and only accessibility tools then get events about them. Fine for a sideloaded app; on Google
+  Play this flag is restricted to genuine assistive apps.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowsChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/phone_guard_service_description"
+    android:isAccessibilityTool="true"
+    android:notificationTimeout="100" />

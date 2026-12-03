@@ -1,0 +1,15 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "Everything the OpenLife app needs from phone-guard."
+permissions = [
+  "allow-status",
+  "allow-open-usage-settings",
+  "allow-open-accessibility-settings",
+  "allow-usage-today",
+  "allow-installed-apps",
+  "allow-set-rules",
+  "allow-request-background",
+  "allow-open-autostart-settings",
+  "allow-open-battery-settings",
+]
